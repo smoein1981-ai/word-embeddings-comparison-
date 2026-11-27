@@ -13,7 +13,7 @@ The project uses the Text8 Wikipedia corpus to investigate how different embeddi
 - **Word2Vec (CBOW):** Predicts a target word from its surrounding context.
 - **Word2Vec (Skip-gram):** Predicts surrounding context words from a target word.
 - **GloVe:** Learns word representations using global word co-occurrence statistics. This project includes an educational NumPy implementation.
-- **FastText:** Extends Word2Vec by using character n-grams to represent words and handle out-of-vocabulary words.
+- **FastText:** Extends Word2Vec by using character n-grams to represent words and generate vectors for out-of-vocabulary words.
 
 ## Dataset
 
@@ -46,9 +46,17 @@ The project uses the Text8 Wikipedia corpus to investigate how different embeddi
 ```text
 WordEmbedding_Project/
 │
-├── data/
-├── models/
 ├── results/
+│   ├── glove_cooccurrence_matrix.npy
+│   ├── glove_vocabulary.txt
+│   ├── model_similarity_comparison.png
+│   ├── models_comparison.txt
+│   ├── multiword_comparison.txt
+│   ├── text8_exploration.txt
+│   ├── vocabulary.txt
+│   ├── word2vec_evaluation.txt
+│   └── word2vec_training_pairs.txt
+│
 ├── 01_text8_exploration.py
 ├── 02_text8_preprocessing.py
 ├── 03_text8_vocabulary.py
@@ -64,6 +72,7 @@ WordEmbedding_Project/
 ├── 13_multiword_comparison.py
 ├── 14_comparison_visualization.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
@@ -80,38 +89,26 @@ The project includes:
 
 Generated results and visualizations are available in the `results/` directory.
 
+## Model Comparison Visualization
+
+The following chart compares the average cosine similarity of the top 10 nearest neighbors for each model.
+
+![Model Similarity Comparison](results/model_similarity_comparison.png)
+
 ## Important Notes
 
-- The GloVe implementation is
-- S D:\WordEmbedding_Project> Get-Content README.md -TotalCount 30
-# Word Embeddings: Word2Vec, GloVe & FastText
+- The GloVe implementation is an educational NumPy-based implementation, not an optimized reference implementation.
+- GloVe uses a vocabulary of the 1,000 most frequent words, while Word2Vec and FastText use a larger vocabulary.
+- Similarity scores from independently trained embedding spaces should not be interpreted as a direct ranking of model quality.
+- The average cosine similarity of nearest neighbors measures neighborhood cohesion, not overall model quality.
+- Text8 and trained model files are excluded from the Git repository because of their size.
 
-### Training, Evaluation and Comparison of Word Embedding Models
+## Project Status
 
-## Project Overview
+**Core training and initial evaluation completed.**
 
-This project focuses on exploring, training, evaluating, and comparing three popular word embedding approaches: Word2Vec, GloVe, and FastText.
+Further work may include benchmark-based evaluation using WordSim-353 and improvements to the comparison methodology.
 
-The project uses the Text8 Wikipedia corpus to investigate how different embedding algorithms represent words in a vector space and capture semantic and syntactic relationships.
+## Author
 
-## Models
-
-- **Word2Vec (CBOW):** Predicts a target word from its surrounding context.
-- **Word2Vec (Skip-gram):** Predicts surrounding context words from a target word.
-- **GloVe:** Learns word representations using global word co-occurrence statistics. This project includes an educational NumPy implementation.
-- **FastText:** Extends Word2Vec by using character n-grams to represent words and handle out-of-vocabulary words.
-
-## Dataset
-
-- **Text8:** A Wikipedia-derived text corpus used for preprocessing and model training.
-
-## Project Workflow
-
-1. Text8 dataset exploration
-2. Text preprocessing and vocabulary construction
-3. Word2Vec training (CBOW and Skip-gram)
-4. Word2Vec evaluation
-5. GloVe co-occurrence matrix construction
-6. GloVe training and evaluation
-7. FastText training and evaluation
-PS D:\WordEmbedding_Project>
+Machine Learning and Artificial Intelligence Student Project
