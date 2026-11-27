@@ -156,7 +156,30 @@ Generated results and visualizations are available in the `results/` directory.
 The following chart compares the average cosine similarity of the top 10 nearest neighbors for each model.
 
 ![Model Similarity Comparison](results/model_similarity_comparison.png)
+## Experimental Results
 
+The three embedding approaches were trained and evaluated using the Text8 dataset. The experiments helped us compare how each model represents words and captures relationships between them.
+
+The results showed some interesting differences:
+
+- **Word2Vec (CBOW):** Produced meaningful word relationships and performed well in finding words related to the query.
+- **Word2Vec (Skip-gram):** Captured useful semantic relationships and showed strong results in several similarity experiments.
+- **GloVe:** Learned word representations from global co-occurrence statistics. Its results were useful, although the implementation was limited to the 1,000 most frequent words.
+- **FastText:** Used character-level information, which allowed it to generate vectors for some words that were not included in its vocabulary.
+
+Overall, no single model was best in every experiment. The results depended on the input word and the type of relationship being examined.
+### Similarity Results
+
+The following table shows the average cosine similarity of the 10 nearest neighbors for three selected words. These values were obtained from the model comparison experiment.
+
+| Model | King | Computer | Science |
+|---|---:|---:|---:|
+| Word2Vec CBOW | 0.5707 | 0.5603 | 0.5003 |
+| Word2Vec Skip-gram | 0.5872 | 0.6377 | 0.6395 |
+| GloVe | 0.6392 | 0.6012 | 0.5300 |
+| FastText | 0.5661 | 0.6431 | 0.6583 |
+
+These results describe the similarity of each word to its nearest neighbors within the corresponding model. A higher value does not necessarily mean that a model is better. The scores should be interpreted alongside other evaluation results.
 ## Important Notes
 
 - The GloVe implementation is an educational NumPy-based implementation, not an optimized reference implementation.
@@ -164,7 +187,7 @@ The following chart compares the average cosine similarity of the top 10 nearest
 - Similarity scores from independently trained embedding spaces should not be interpreted as a direct ranking of model quality.
 - The average cosine similarity of nearest neighbors measures neighborhood cohesion, not overall model quality.
 - Text8 and trained model files are excluded from the Git repository because of their size.
-
+- The GloVe model in this project is a simplified educational implementation developed with NumPy. It is intended to demonstrate the main idea behind GloVe rather than reproduce the full optimized implementation.
 ## Project Status
 
 **Core training and initial evaluation completed.**
