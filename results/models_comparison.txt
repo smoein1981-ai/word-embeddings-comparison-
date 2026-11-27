@@ -1,0 +1,55 @@
+WORD EMBEDDINGS MODELS COMPARISON
+---------------------------------
+Common vocabulary size: 1000
+
+Word2Vec CBOW
+-------------------------
+queen: 0.7340
+emperor: 0.7169
+iii: 0.6310
+son: 0.6066
+lord: 0.5473
+henry: 0.5241
+england: 0.5185
+ii: 0.4816
+alexander: 0.4736
+holy: 0.4732
+
+Word2Vec Skip-gram
+-------------------------
+queen: 0.7092
+iii: 0.6644
+son: 0.6576
+emperor: 0.6010
+kingdom: 0.5927
+henry: 0.5719
+england: 0.5608
+lord: 0.5122
+father: 0.5063
+ii: 0.4958
+
+GloVe
+-------------------------
+henry: 0.7233
+iii: 0.6982
+james: 0.6690
+son: 0.6518
+charles: 0.6450
+queen: 0.6381
+england: 0.6070
+ii: 0.6032
+emperor: 0.5917
+william: 0.5644
+
+FastText
+-------------------------
+son: 0.6912
+father: 0.5916
+queen: 0.5881
+kingdom: 0.5662
+nation: 0.5515
+finally: 0.5437
+later: 0.5374
+man: 0.5336
+her: 0.5334
+henry: 0.5246

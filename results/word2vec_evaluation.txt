@@ -1,0 +1,26 @@
+CBOW MODEL EVALUATION
+-------------------------
+king - queen: 0.7340
+man - woman: 0.7452
+paris - france: 0.6229
+good - bad: 0.7465
+
+SKIP-GRAM MODEL EVALUATION
+-------------------------
+king - queen: 0.7092
+man - woman: 0.7134
+paris - france: 0.7077
+good - bad: 0.8009
+
+WORD ANALOGY TEST
+-------------------------
+queen: 0.6795
+princess: 0.6362
+empress: 0.6107
+throne: 0.6099
+elizabeth: 0.6045
+daughter: 0.6598
+matilda: 0.6518
+queen: 0.6484
+prince: 0.6363
+sigismund: 0.6311

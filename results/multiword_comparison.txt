@@ -1,0 +1,159 @@
+MULTI WORD EMBEDDINGS COMPARISON
+================================
+Common vocabulary size: 1000
+
+
+Target word: king
+--------------------------------
+
+Model: Word2Vec CBOW
+queen: 0.7340
+emperor: 0.7169
+iii: 0.6310
+son: 0.6066
+lord: 0.5473
+henry: 0.5241
+england: 0.5185
+ii: 0.4816
+alexander: 0.4736
+holy: 0.4732
+
+Model: Word2Vec Skip-gram
+queen: 0.7092
+iii: 0.6644
+son: 0.6576
+emperor: 0.6010
+kingdom: 0.5927
+henry: 0.5719
+england: 0.5608
+lord: 0.5122
+father: 0.5063
+ii: 0.4958
+
+Model: GloVe
+henry: 0.7233
+iii: 0.6982
+james: 0.6690
+son: 0.6518
+charles: 0.6450
+queen: 0.6381
+england: 0.6070
+ii: 0.6032
+emperor: 0.5917
+william: 0.5644
+
+Model: FastText
+son: 0.6912
+father: 0.5916
+queen: 0.5881
+kingdom: 0.5662
+nation: 0.5515
+finally: 0.5437
+later: 0.5374
+man: 0.5336
+her: 0.5334
+henry: 0.5246
+
+
+Target word: computer
+--------------------------------
+
+Model: Word2Vec CBOW
+software: 0.6419
+digital: 0.6304
+video: 0.5960
+technology: 0.5765
+memory: 0.5668
+machine: 0.5541
+user: 0.5474
+programming: 0.5402
+design: 0.4809
+game: 0.4688
+
+Model: Word2Vec Skip-gram
+software: 0.6896
+digital: 0.6786
+technology: 0.6761
+video: 0.6676
+machine: 0.6516
+programming: 0.6331
+science: 0.6145
+user: 0.6013
+programs: 0.5851
+memory: 0.5793
+
+Model: GloVe
+video: 0.6687
+digital: 0.6296
+software: 0.6264
+systems: 0.6121
+games: 0.5943
+design: 0.5918
+programming: 0.5875
+technology: 0.5815
+program: 0.5612
+programs: 0.5584
+
+Model: FastText
+programming: 0.6892
+user: 0.6663
+software: 0.6663
+digital: 0.6659
+machine: 0.6456
+internet: 0.6347
+technology: 0.6278
+program: 0.6161
+video: 0.6119
+programs: 0.6073
+
+
+Target word: science
+--------------------------------
+
+Model: Word2Vec CBOW
+philosophy: 0.5934
+study: 0.5666
+scientific: 0.5377
+technology: 0.5142
+analysis: 0.5005
+fiction: 0.4985
+literature: 0.4562
+art: 0.4484
+theory: 0.4457
+nature: 0.4423
+
+Model: Word2Vec Skip-gram
+fiction: 0.7749
+technology: 0.6856
+scientific: 0.6829
+research: 0.6467
+philosophy: 0.6424
+literature: 0.6154
+computer: 0.6145
+study: 0.5899
+studies: 0.5784
+society: 0.5645
+
+Model: GloVe
+fiction: 0.7570
+philosophy: 0.6040
+technology: 0.5782
+art: 0.5014
+study: 0.4963
+scientific: 0.4877
+computer: 0.4851
+research: 0.4775
+literature: 0.4601
+medical: 0.4526
+
+Model: FastText
+fiction: 0.7792
+scientific: 0.7310
+technology: 0.6613
+study: 0.6573
+literature: 0.6446
+research: 0.6416
+philosophy: 0.6403
+studies: 0.6265
+computer: 0.6047
+society: 0.5969

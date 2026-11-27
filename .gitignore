@@ -1,9 +1,30 @@
+```gitignore
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
 .venv/
 venv/
+
+# PyCharm
+.idea/
+
+# Dataset files
 data/text8
 data/text8.zip
+data/text8_preprocessed.txt
+
+# Trained models
 models/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Operating system
 .DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+```
