@@ -40,7 +40,69 @@ The project uses the Text8 Wikipedia corpus to investigate how different embeddi
 - Pandas
 - Scikit-learn
 - Matplotlib
+## Installation Guide
 
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/smoein1981-ai/word-embeddings-comparison-.git
+cd word-embeddings-comparison-
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the Virtual Environment
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Dataset Setup
+
+Download the Text8 dataset and place the extracted `text8` file in the `data/` directory.
+
+Expected path:
+
+```text
+data/text8
+```
+
+The dataset and trained model files are excluded from this repository because of their size.
+## How to Run
+
+Run the Python scripts in the following order from the project root directory:
+
+```bash
+python 01_text8_exploration.py
+python 02_text8_preprocessing.py
+python 03_text8_vocabulary.py
+python 04_word2vec_data.py
+python 05_word2vec_training.py
+python 06_word2vec_evaluation.py
+python 07_glove_data.py
+python 08_glove_training.py
+python 09_glove_evaluation.py
+python 10_fasttext_training.py
+python 11_fasttext_evaluation.py
+python 12_models_comparison.py
+python 13_multiword_comparison.py
+python 14_comparison_visualization.py
+```
+
+The generated results are saved in the `results/` directory, while trained models are saved in the `models/` directory.
 ## Project Structure
 
 ```text
