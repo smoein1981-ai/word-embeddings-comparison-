@@ -188,6 +188,18 @@ These results describe the similarity of each word to its nearest neighbors with
 - The average cosine similarity of nearest neighbors measures neighborhood cohesion, not overall model quality.
 - Text8 and trained model files are excluded from the Git repository because of their size.
 - The GloVe model in this project is a simplified educational implementation developed with NumPy. It is intended to demonstrate the main idea behind GloVe rather than reproduce the full optimized implementation.
+## Limitations and Possible Improvements
+
+There are a few limitations in the current experiments that should be considered when interpreting the results.
+
+- The experiments were conducted using the Text8 dataset only. Testing the models on other text datasets could provide a broader comparison.
+- The GloVe implementation uses only the 1,000 most frequent words because of the computational cost of building and training the co-occurrence matrix.
+- The GloVe model is a simplified implementation, so its results should not be treated as directly equivalent to those of a fully optimized GloVe implementation.
+- The experiments use a limited set of training parameters. Testing different vector sizes, window sizes, and training epochs could provide additional insights.
+- Standard evaluation benchmarks, such as WordSim-353, have not yet been included.
+
+These improvements could make the comparison more comprehensive and help us better understand the strengths and weaknesses of each embedding method.
+
 ## Project Status
 
 The main implementation and comparison experiments have been completed.
