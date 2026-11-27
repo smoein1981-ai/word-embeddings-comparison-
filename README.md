@@ -190,10 +190,18 @@ These results describe the similarity of each word to its nearest neighbors with
 - The GloVe model in this project is a simplified educational implementation developed with NumPy. It is intended to demonstrate the main idea behind GloVe rather than reproduce the full optimized implementation.
 ## Project Status
 
-**Core training and initial evaluation completed.**
+The main implementation and comparison experiments have been completed.
 
-Further work may include benchmark-based evaluation using WordSim-353 and improvements to the comparison methodology.
+The project currently includes:
+- Text8 dataset exploration and preprocessing
+- Word2Vec training with CBOW and Skip-gram
+- A simplified NumPy-based GloVe implementation
+- FastText training and out-of-vocabulary experiments
+- Word similarity and analogy evaluations
+- Comparisons across all four models
+- Visualization of experimental results
 
+Further improvements could include testing the models on standard evaluation benchmarks such as WordSim-353 and exploring different training parameters.
 ## Author
 
 Machine Learning and Artificial Intelligence Student Project
