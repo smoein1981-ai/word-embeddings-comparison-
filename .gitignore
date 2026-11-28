@@ -1,5 +1,4 @@
-```gitignore
-# Python cache
+﻿# Python cache
 __pycache__/
 *.py[cod]
 
@@ -14,6 +13,9 @@ venv/
 data/text8
 data/text8.zip
 data/text8_preprocessed.txt
+data/fasttext_aligned/
+data/glove_pretrained/
+data/glove.6B.100d.zip
 
 # Trained models
 models/
@@ -27,4 +29,18 @@ Thumbs.db
 
 # Temporary files
 *.log
-```
+
+# Large generated result files
+results/glove_cooccurrence_matrix.npy
+results/vocabulary.txt
+results/word2vec_training_pairs.txt
+
+# Assignment documents (kept separately for submission)
+soroor-moeinaldiny-exc2.pdf
+گزارش تمرین دوم ــ استخراج.docx
+
+# Redundant WordSim-353 dataset files
+data/wordsim353.zip
+data/wordsim353/*.tab
+data/wordsim353/set1.csv
+data/wordsim353/set2.csv

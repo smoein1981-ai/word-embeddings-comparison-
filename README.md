@@ -4,9 +4,11 @@
 
 ## Project Overview
 
-This project focuses on exploring, training, evaluating, and comparing three popular word embedding approaches: Word2Vec, GloVe, and FastText.
+This project explores, trains, evaluates, and compares different word embedding approaches: Word2Vec, GloVe, and FastText.
 
-The project uses the Text8 Wikipedia corpus to investigate how different embedding algorithms represent words in a vector space and capture semantic and syntactic relationships.
+The experiments use the Text8 Wikipedia corpus to investigate how embedding algorithms represent words in vector spaces and capture semantic and syntactic relationships.
+
+In addition to model training and comparison, the project includes benchmark evaluation, hyperparameter experiments, polysemy analysis, and Persian-English word similarity comparison using aligned FastText vectors.
 
 ## Models
 
@@ -15,9 +17,15 @@ The project uses the Text8 Wikipedia corpus to investigate how different embeddi
 - **GloVe:** Learns word representations using global word co-occurrence statistics. This project includes an educational NumPy implementation.
 - **FastText:** Extends Word2Vec by using character n-grams to represent words and generate vectors for out-of-vocabulary words.
 
-## Dataset
+A pretrained GloVe model is also used for the WordSim-353 evaluation.
 
-- **Text8:** A Wikipedia-derived text corpus used for preprocessing and model training.
+## Datasets and Resources
+
+- **Text8:** A Wikipedia-derived corpus used for preprocessing and model training.
+- **WordSim-353:** A benchmark dataset containing 353 word pairs with human similarity ratings.
+- **Aligned FastText vectors:** Pretrained Persian and English Wikipedia word vectors used for cross-lingual similarity experiments.
+
+Large datasets and pretrained embedding files are not included in this repository because of their size.
 
 ## Project Workflow
 
@@ -29,17 +37,25 @@ The project uses the Text8 Wikipedia corpus to investigate how different embeddi
 6. GloVe training and evaluation
 7. FastText training and evaluation
 8. Out-of-vocabulary (OOV) experiments
-9. Model comparison
-10. Similarity visualization
+9. Model and nearest-neighbor comparisons
+10. WordSim-353 evaluation
+11. WordSim-353 error analysis
+12. Hyperparameter experiments
+13. Polysemy analysis
+14. Persian-English word similarity comparison
+15. Experimental result visualization
 
 ## Technologies
 
 - Python
 - Gensim
 - NumPy
+- SciPy
 - Pandas
-- Scikit-learn
 - Matplotlib
+- Arabic Reshaper
+- Python Bidi
+
 ## Installation Guide
 
 ### 1. Clone the Repository
@@ -72,7 +88,7 @@ pip install -r requirements.txt
 
 ### 5. Dataset Setup
 
-Download the Text8 dataset and place the extracted `text8` file in the `data/` directory.
+Download the Text8 corpus and place the extracted `text8` file in the `data/` directory.
 
 Expected path:
 
@@ -80,7 +96,10 @@ Expected path:
 data/text8
 ```
 
-The dataset and trained model files are excluded from this repository because of their size.
+The WordSim-353 dataset and pretrained embedding files must also be placed in the paths expected by the corresponding scripts.
+
+Large datasets, pretrained vectors, and trained model files are excluded from this repository.
+
 ## How to Run
 
 Run the Python scripts in the following order from the project root directory:
@@ -100,24 +119,30 @@ python 11_fasttext_evaluation.py
 python 12_models_comparison.py
 python 13_multiword_comparison.py
 python 14_comparison_visualization.py
+python 15_wordsim353_evaluation.py
+python 16_wordsim353_error_analysis.py
+python 17_hyperparameter_experiments.py
+python 18_polysemy_analysis.py
+python 19_persian_english_comparison.py
+python 20_wordsim353_visualization.py
+python 21_hyperparameter_visualization.py
+python 22_persian_english_visualization.py
 ```
 
-The generated results are saved in the `results/` directory, while trained models are saved in the `models/` directory.
+Some scripts require pretrained vectors or datasets that are not included in the repository. These resources must be downloaded and placed in their expected directories before running the corresponding experiments.
+
+Generated results are saved in the `results/` directory, while trained models are saved in the `models/` directory.
+
 ## Project Structure
 
 ```text
 WordEmbedding_Project/
 │
-├── results/
-│   ├── glove_cooccurrence_matrix.npy
-│   ├── glove_vocabulary.txt
-│   ├── model_similarity_comparison.png
-│   ├── models_comparison.txt
-│   ├── multiword_comparison.txt
-│   ├── text8_exploration.txt
-│   ├── vocabulary.txt
-│   ├── word2vec_evaluation.txt
-│   └── word2vec_training_pairs.txt
+├── data/                  # Datasets and pretrained vectors (not included)
+├── docs/
+│   └── images/            # Project visualization gallery
+├── models/                # Trained models (not included)
+├── results/               # Experimental results and charts
 │
 ├── 01_text8_exploration.py
 ├── 02_text8_preprocessing.py
@@ -133,87 +158,96 @@ WordEmbedding_Project/
 ├── 12_models_comparison.py
 ├── 13_multiword_comparison.py
 ├── 14_comparison_visualization.py
+├── 15_wordsim353_evaluation.py
+├── 16_wordsim353_error_analysis.py
+├── 17_hyperparameter_experiments.py
+├── 18_polysemy_analysis.py
+├── 19_persian_english_comparison.py
+├── 20_wordsim353_visualization.py
+├── 21_hyperparameter_visualization.py
+├── 22_persian_english_visualization.py
+│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-## Results
+## Results and Visualizations
 
-The project includes:
+### 1. Model Similarity Comparison
 
-- Word similarity experiments
-- Word analogy experiments
-- Nearest-neighbor comparisons
-- FastText OOV word vector generation
-- Multi-model comparisons
-- Similarity visualization
+This chart compares the average cosine similarity of the top 10 nearest neighbors for selected words across the four embedding models.
 
-Generated results and visualizations are available in the `results/` directory.
+![Model Similarity Comparison](docs/images/model_similarity_comparison.png)
 
-## Model Comparison Visualization
+### 2. WordSim-353 Evaluation
 
-The following chart compares the average cosine similarity of the top 10 nearest neighbors for each model.
+The following chart compares the Pearson and Spearman correlations between model similarity scores and human ratings in the WordSim-353 benchmark.
 
-![Model Similarity Comparison](results/model_similarity_comparison.png)
-## Experimental Results
+![WordSim-353 Correlation Comparison](docs/images/wordsim353_correlation_comparison.png)
 
-The three embedding approaches were trained and evaluated using the Text8 dataset. The experiments helped us compare how each model represents words and captures relationships between them.
+### 3. Hyperparameter Experiments
 
-The results showed some interesting differences:
+This chart illustrates the effect of vector dimensionality and context window size on Skip-gram evaluation results.
 
-- **Word2Vec (CBOW):** Produced meaningful word relationships and performed well in finding words related to the query.
-- **Word2Vec (Skip-gram):** Captured useful semantic relationships and showed strong results in several similarity experiments.
-- **GloVe:** Learned word representations from global co-occurrence statistics. Its results were useful, although the implementation was limited to the 1,000 most frequent words.
-- **FastText:** Used character-level information, which allowed it to generate vectors for some words that were not included in its vocabulary.
+![Hyperparameter Experiments](docs/images/hyperparameter_experiments_comparison.png)
 
-Overall, no single model was best in every experiment. The results depended on the input word and the type of relationship being examined.
-### Similarity Results
+### 4. Persian-English Word Similarity
 
-The following table shows the average cosine similarity of the 10 nearest neighbors for three selected words. These values were obtained from the model comparison experiment.
+This chart compares cosine similarity scores for 20 Persian-English word pairs using aligned FastText vectors.
 
-| Model | King | Computer | Science |
+![Persian-English Similarity Comparison](docs/images/persian_english_similarity_comparison.png)
+
+## WordSim-353 Evaluation
+
+Five embedding models were evaluated using the WordSim-353 benchmark.
+
+| Model | Evaluated Pairs | Pearson | Spearman |
 |---|---:|---:|---:|
-| Word2Vec CBOW | 0.5707 | 0.5603 | 0.5003 |
-| Word2Vec Skip-gram | 0.5872 | 0.6377 | 0.6395 |
-| GloVe | 0.6392 | 0.6012 | 0.5300 |
-| FastText | 0.5661 | 0.6431 | 0.6583 |
+| CBOW | 351 | 0.6145 | 0.6271 |
+| Skip-gram | 351 | 0.6671 | 0.6821 |
+| GloVe (Custom) | 34 | 0.6681 | 0.6888 |
+| GloVe (Pretrained) | 353 | 0.5484 | 0.5327 |
+| FastText | 353 | 0.6183 | 0.6223 |
 
-These results describe the similarity of each word to its nearest neighbors within the corresponding model. A higher value does not necessarily mean that a model is better. The scores should be interpreted alongside other evaluation results.
-## Important Notes
+Skip-gram achieved the highest correlation among the models evaluated on a broad set of word pairs. The custom GloVe implementation produced higher correlation values but covered only 34 pairs, so its results should be interpreted cautiously.
+
+## Hyperparameter Experiments
+
+The Skip-gram model was evaluated using different vector dimensions and context window sizes.
+
+The experiments showed that the window size of 10 achieved the highest Pearson and Spearman correlations among the tested configurations. Increasing vector dimensionality did not consistently improve both evaluation metrics.
+
+These findings apply to the tested configurations and the Text8 corpus; they should not be considered universal conclusions.
+
+## Important Notes and Limitations
 
 - The GloVe implementation is an educational NumPy-based implementation, not an optimized reference implementation.
-- GloVe uses a vocabulary of the 1,000 most frequent words, while Word2Vec and FastText use a larger vocabulary.
-- Similarity scores from independently trained embedding spaces should not be interpreted as a direct ranking of model quality.
+- The custom GloVe model uses only the 1,000 most frequent words because of computational limitations.
+- Word2Vec and FastText use a larger vocabulary.
 - The average cosine similarity of nearest neighbors measures neighborhood cohesion, not overall model quality.
-- Text8 and trained model files are excluded from the Git repository because of their size.
-- The GloVe model in this project is a simplified educational implementation developed with NumPy. It is intended to demonstrate the main idea behind GloVe rather than reproduce the full optimized implementation.
-## Limitations and Possible Improvements
-
-There are a few limitations in the current experiments that should be considered when interpreting the results.
-
-- The experiments were conducted using the Text8 dataset only. Testing the models on other text datasets could provide a broader comparison.
-- The GloVe implementation uses only the 1,000 most frequent words because of the computational cost of building and training the co-occurrence matrix.
-- The GloVe model is a simplified implementation, so its results should not be treated as directly equivalent to those of a fully optimized GloVe implementation.
-- The experiments use a limited set of training parameters. Testing different vector sizes, window sizes, and training epochs could provide additional insights.
-- Standard evaluation benchmarks, such as WordSim-353, have not yet been included.
-
-These improvements could make the comparison more comprehensive and help us better understand the strengths and weaknesses of each embedding method.
+- Independently trained embedding spaces should not be compared directly using their raw cosine similarity values.
+- The custom GloVe WordSim-353 evaluation covers only 34 word pairs, whereas the other models cover substantially more pairs.
+- The Persian-English experiment uses aligned pretrained FastText vectors and evaluates 20 selected word pairs.
+- The experiments are limited to the selected datasets, model configurations, and evaluation methods.
 
 ## Project Status
 
-The main implementation and comparison experiments have been completed.
+The main implementation and experiments have been completed.
 
-The project currently includes:
-- Text8 dataset exploration and preprocessing
-- Word2Vec training with CBOW and Skip-gram
-- A simplified NumPy-based GloVe implementation
-- FastText training and out-of-vocabulary experiments
-- Word similarity and analogy evaluations
-- Comparisons across all four models
+The project includes:
+
+- Text8 exploration and preprocessing
+- Word2Vec training using CBOW and Skip-gram
+- Educational NumPy-based GloVe implementation
+- FastText training and OOV experiments
+- Nearest-neighbor and multi-model comparisons
+- WordSim-353 evaluation and error analysis
+- Hyperparameter experiments
+- Polysemy analysis
+- Persian-English word similarity comparison
 - Visualization of experimental results
 
-Further improvements could include testing the models on standard evaluation benchmarks such as WordSim-353 and exploring different training parameters.
 ## Author
 
 Machine Learning and Artificial Intelligence Student Project
